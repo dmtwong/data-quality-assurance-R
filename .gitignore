@@ -1,0 +1,17 @@
+# Secrets and Credentials
+.env
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# R
+.Renviron
+.RData
+.Rproj.user/
+
+config/auth.yml
