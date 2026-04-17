@@ -1,0 +1,66 @@
+---
+title: "Data Quality Assurance Report: Ontario FIR Pipeline"
+author: "David W."
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(tidyverse)
+library(knitr)
+library(ggplot2)
+
+audit_data <- read_csv("../data/metadata/data_integrity_audit.csv", show_col_types = FALSE)
+# history_files <- list.files("../data/metadata/", pattern = "data_integrity_audit_\\d", full.names = TRUE) # may use it if other files get updated regularly but for now just did the reference report for future modification
+```
+
+
+**1. Executive Summary**
+This report documents the data integrity and completeness of the Financial Information Return (FIR) datasets for the 2020-2025 reporting cycles. 
+
+Validation Status: 
+
+- Schema Stability: checked (Stable MD5 Hash fingerprint) 
+
+- Reporting Maturity (Completeness): active (2020-2022 established as Reference Baseline) 
+
+
+**2. Structural Audit (Schema)**
+To ensure zero data loss during MySQL ingestion as first time to explore this dataset, the pipeline performs a full-file scan (guess_max = Inf) 
+
+- MD5 Hash: `r unique(audit_data$schema_hash)`
+
+- Integrity Note: 100% schema stability confirmed. No "Schema Drift" detected across all six years, green light for a unified relational 
+transformation logic.
+
+**3. Reporting Maturity (Completeness)**
+2022 as the Reference Baseline for peak observed volume. Current drops in 2024 and 2025 volume reflect standard provincial reporting lags, not ingestion errors.
+```{r, echo = FALSE}
+audit_data %>%
+  select(year, row_count, completeness_vs_peak, yoy_growth) %>%
+  rename(
+    Year = year,
+    `Record Count` = row_count,
+    `% vs Baseline` = completeness_vs_peak,
+    `YoY Growth %` = yoy_growth
+  ) %>%
+  kable(caption = "Table 1: Volume Analysis")
+```
+****3.1 Maturity Definitions****
+Reference Baseline: 2022, year with the highest matured reporting volume.
+Audit Lag: 2024, Currently nearly 84% of baseline; volume is expected to normalize as municipal audits are finalized.
+Initial Ingestion: 2025, by observation it's only at the early filings only; tracking active to monitor data velocity.
+
+**4. Visualizing Data Ingress**
+
+```{r, echo = FALSE}
+ggplot(audit_data, aes(x = factor(year), y = row_count, fill = completeness_vs_peak)) +
+  geom_bar(stat = "identity") +
+  scale_fill_gradient(low = "#ff7f0e", high = "#1f77b4") +
+  labs(title = "Reporting Volume by Year", 
+       subtitle = "Colors indicate completeness relative to 2022 baseline",
+       x = "Fiscal Year", y = "Total Rows", fill = "% Complete") +
+  theme_minimal()
+```
