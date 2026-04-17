@@ -3,8 +3,9 @@ title: 'Data Quality Assurance Report: Ontario FIR Pipeline'
 author: "David W."
 date: "`r Sys.Date()`"
 output:
+  html_document: 
+    keep_md: true
   pdf_document: default
-  html_document: default
 ---
 
 ```{r setup, include=FALSE}
