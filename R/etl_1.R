@@ -37,7 +37,7 @@ sanity_check <- function(f) {
     row_count = total_rows - 1 # Subtract 1 for the header row
   )
 }
-  
+
 audit_results <- map_df(files, sanity_check)
 audit_results
 
@@ -92,4 +92,3 @@ audit_results
 # 
 # true_data_url # number 12 "https://efis.fma.csc.gov.on.ca/fir/index.php/open-data/fir-all-schedule-by-year/"  
 # 
-
