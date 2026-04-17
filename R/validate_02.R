@@ -35,10 +35,12 @@ sanity_check <- function(f) {
 audit_report <- map_df(files, sanity_check)
 # audit_report
 audit_report <- audit_report |>
-  mutate(year_val = as.numeric(str_extract(file_name, "\\d{4}"))) |>
-  arrange(year_val) |>
+  mutate(year = as.integer(str_extract(file_name, "\\d{4}"))) |>
+  arrange(year) |>
   mutate(
     completeness_vs_peak = round((row_count / max(row_count)) * 100, 2),
     yoy_growth = round(((row_count - lag(row_count)) / lag(row_count)) * 100, 2)
   )
-audit_report
+# audit_report
+
+write_csv(audit_report, "data/metadata/data_integrity_audit.csv")

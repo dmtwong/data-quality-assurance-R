@@ -1,0 +1,7 @@
+file_name,col_count,row_count,schema_hash,year,completeness_vs_peak,yoy_growth
+fir_data_2020.csv,18,707949,c7db4a4f4d091c60d55bfc96aa17cb0d,2020,98.03,NA
+fir_data_2021.csv,18,715127,c7db4a4f4d091c60d55bfc96aa17cb0d,2021,99.02,1.01
+fir_data_2022.csv,18,722178,c7db4a4f4d091c60d55bfc96aa17cb0d,2022,100,0.99
+fir_data_2023.csv,18,679157,c7db4a4f4d091c60d55bfc96aa17cb0d,2023,94.04,-5.96
+fir_data_2024.csv,18,606192,c7db4a4f4d091c60d55bfc96aa17cb0d,2024,83.94,-10.74
+fir_data_2025.csv,18,7901,c7db4a4f4d091c60d55bfc96aa17cb0d,2025,1.09,-98.7
