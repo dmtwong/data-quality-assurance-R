@@ -5,7 +5,7 @@ library(ckanr)
 library(tidyverse)
 library(stringr)
 library(utils)
-
+library(vroom)
 # csv in the format of https://efis.fma.csc.gov.on.ca/fir/MultiYearReport/fir_data_<year>.zip
 years_to_fetch <- 2020:2024
 download_fir <- function(yr){
@@ -23,6 +23,23 @@ download_fir <- function(yr){
   })
 }
 lapply(years_to_fetch, download_fir)
+
+# Schema Audit is needed to ensure no changes
+files <- list.files("data-quality-assurance-R/data", pattern = "\\.csv$", full.names = TRUE)
+files
+
+sanity_check <- function(f) {
+  d_headers <- read_csv(f, n_max = 10, show_col_types = FALSE)
+  total_rows <- vroom_lines(f) |> length()
+  tibble(
+    file_name = basename(f),
+    col_count = ncol(d_headers),
+    row_count = total_rows - 1 # Subtract 1 for the header row
+  )
+}
+  
+audit_results <- map_df(files, sanity_check)
+audit_results
 
 # ds_1 <- read_csv('data-quality-assurance-R/data/fir_data_2020.csv')
 # head(ds_1, 3)
