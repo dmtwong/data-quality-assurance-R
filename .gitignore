@@ -15,3 +15,5 @@ __pycache__/
 .Rproj.user/
 
 config/auth.yml
+
+data/
