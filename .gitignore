@@ -20,3 +20,6 @@ data/raw/
 *.zip
 
 .Rproj.user/
+
+README.html
+README.Rmd
